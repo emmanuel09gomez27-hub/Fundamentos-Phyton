@@ -1,0 +1,39 @@
+# Nombre del estudiante: Emmanuel Isai Gomez Gomez
+# Grupo: 213022A_2204
+# Programa: Ingenieria de Sistemas
+
+# Programa de control de inventario y reabastecimiento
+
+# Matriz con los datos de los articulos
+inventario = [
+    [101, "Teclado", 8, 15],
+    [102, "Mouse", 20, 10],
+    [103, "Monitor", 4, 8],
+    [104, "Disco duro", 5, 12],
+    [105, "Memoria USB", 3, 10]
+]
+
+# Funcion para calcular la cantidad que se debe solicitar
+def calcular_reabastecimiento(stock_actual, stock_minimo):
+    if stock_actual < stock_minimo:
+        return stock_minimo - stock_actual
+    else:
+        return 0
+
+# Recorrer la matriz y verificar cada articulo
+print("REPORTE DE REABASTECIMIENTO")
+print("---------------------------")
+
+for articulo in inventario:
+    codigo = articulo[0]
+    nombre = articulo[1]
+    stock_actual = articulo[2]
+    stock_minimo = articulo[3]
+
+    cantidad_solicitar = calcular_reabastecimiento(
+        stock_actual, stock_minimo
+    )
+
+    print("Articulo:", nombre)
+    print("Cantidad a solicitar:", cantidad_solicitar)
+    print("---------------------------")
